@@ -24,4 +24,6 @@ urlpatterns = [
     path("vagas/", views.mural, name="mural"),
     path("vagas/<int:vaga_id>/", views.detalhe, name="detalhe"),
     path("sobre/", views.sobre, name="sobre"),
+    path("contato/", views.contato, name="contato"),
 ]
+

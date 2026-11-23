@@ -515,3 +515,50 @@ body.develas-body {
     border-top: 1px solid var(--nav-border);
     color: var(--text-secondary);
 }
+
+/* ==========================================================================
+   FORMULÁRIO E LISTA — PÁGINA FALE CONOSCO
+   ========================================================================== */
+.develas-input {
+    background-color: var(--chip-bg) !important;
+    color: var(--text-main) !important;
+    border: 1px solid var(--border-card) !important;
+    border-radius: 14px;
+    padding: 11px 16px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.develas-input::placeholder {
+    color: var(--text-secondary);
+    opacity: 0.65;
+}
+
+.develas-input:focus {
+    border-color: var(--accent-lime) !important;
+    box-shadow: 0 0 0 0.2rem rgba(159, 242, 75, 0.20) !important;
+}
+
+[data-theme="light"] .develas-input:focus {
+    border-color: var(--accent-pink) !important;
+    box-shadow: 0 0 0 0.2rem rgba(242, 5, 135, 0.18) !important;
+}
+
+.develas-list-item {
+    background: transparent !important;
+    color: var(--text-secondary) !important;
+    border-color: var(--border-card) !important;
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+.develas-footer-link {
+    color: var(--accent-lime);
+    text-decoration: none;
+    font-weight: 600;
+    transition: opacity 0.2s ease;
+}
+
+.develas-footer-link:hover {
+    color: var(--accent-pink);
+    text-decoration: underline;
+}

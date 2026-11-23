@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <title>{% block titulo %}DevElas{% endblock %}</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="{% static 'vagas/tema.css' %}">
+  <script>
+    (function() {
+      const temaSalvo = localStorage.getItem('develas-theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', temaSalvo);
+    })();
+  </script>
+</head>
+<body class="d-flex flex-column min-vh-100 develas-body">
+
+  {% include "vagas/partials/navbar.html" %}
+
+  <main class="flex-grow-1">
+    {% block conteudo %}{% endblock %}
+  </main>
+
+  {% include "vagas/partials/rodape.html" %}
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const btnTema = document.getElementById('theme-toggle');
+
+    btnTema.addEventListener('click', () => {
+      const atual = document.documentElement.getAttribute('data-theme');
+      const proximo = atual === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', proximo);
+      localStorage.setItem('develas-theme', proximo);
+    });
+  </script>
+</body>
+</html>
