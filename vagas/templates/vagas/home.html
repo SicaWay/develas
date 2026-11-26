@@ -5,7 +5,7 @@
 {% block conteudo %}
   <div class="py-4 py-md-5">
     <div class="container">
-      <!-- Hero Card com Imagem de Plano de Fundo por Tema (escuro.png / claro.png), botão Ver vagas e contador sutil -->
+      <!-- Hero Card com Imagem de Plano de Fundo por Tema (escuro.png / claro.png), contador sutil e botão Ver vagas -->
       <section class="develas-hero p-4 p-md-5 mb-5">
         <div class="hero-z-content py-3">
           <div class="mb-3">
@@ -15,15 +15,16 @@
             Conectando mulheres a oportunidades reais na área de tecnologia.
           </p>
           <div class="d-flex flex-wrap align-items-center gap-3">
-            <a class="btn btn-develas-pill" href="{% url 'mural' %}">Ver vagas</a>
-
-            <!-- Pílula do contador adaptável aos temas claro e escuro -->
+            <!-- Pílula do contador agora primeiro (à esquerda) -->
             <span class="badge-mod font-mono-tech py-2 px-3 d-inline-flex align-items-center gap-2"
                   style="background: var(--chip-bg); border: 1px solid var(--border-card); font-size: 0.85rem; color: var(--accent-lime);">
               <span class="d-inline-block rounded-circle"
                     style="width: 7px; height: 7px; background-color: var(--accent-lime); animation: pulse 2s infinite;"></span>
               {{ total }} vaga{{ total|pluralize }} aberta{{ total|pluralize }} agora
             </span>
+
+            <!-- Botão Ver vagas logo depois (à direita) -->
+            <a class="btn btn-develas-pill" href="{% url 'mural' %}">Ver vagas</a>
           </div>
         </div>
       </section>
