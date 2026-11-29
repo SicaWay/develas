@@ -1,0 +1,25 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}{{ title }} | {{ site_title|default:_('Coordenação DevElas') }}{% endblock %}
+
+{% block extrastyle %}
+  {{ block.super }}
+  <!-- Fontes do projeto DevElas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- CSS exclusivo para estilizar o painel com a identidade DevElas -->
+  <link rel="stylesheet" href="{% static 'vagas/admin_develas.css' %}">
+{% endblock %}
+
+{% block branding %}
+  <div id="site-name" class="develas-admin-brand">
+    <a href="{% url 'admin:index' %}">
+      <img src="{% static 'vagas/logo.png' %}" alt="DevElas" class="develas-admin-logo">
+      <span class="develas-admin-badge">COORDENAÇÃO</span>
+    </a>
+  </div>
+{% endblock %}
+
+{% block nav-global %}{% endblock %}

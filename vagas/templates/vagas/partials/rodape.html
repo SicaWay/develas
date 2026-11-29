@@ -1,6 +1,10 @@
 <footer class="develas-footer py-4 mt-auto">
-  <div class="container d-flex flex-wrap justify-content-center justify-content-sm-between text-center text-sm-start gap-2 small">
+  <div class="container d-flex flex-wrap justify-content-center justify-content-sm-between
+              text-center text-sm-start gap-2 small">
     <span>DevElas · Feito com Python e Django por Sica Way</span>
-    <a class="develas-footer-link" href="{% url 'contato' %}">Fale Conosco</a>
+    <span class="d-flex gap-3">
+      <a class="develas-footer-link" href="{% url 'contato' %}">Fale Conosco</a>
+      <a class="develas-footer-link" href="{% url 'admin:index' %}">Área da coordenação</a>
+    </span>
   </div>
 </footer>

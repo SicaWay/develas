@@ -37,7 +37,7 @@
     --shadow-card: 0 18px 42px -10px rgba(0, 0, 0, 0.82), 0 0 26px -8px rgba(242, 119, 209, 0.22);
     --shadow-hover: 0 22px 48px -10px rgba(0, 0, 0, 0.9), 0 0 30px -4px rgba(159, 242, 75, 0.30);
 
-    /* --- Botões principais ("Ver vagas", "Ver vaga", "Explorar vagas abertas") no Tema Escuro --- */
+    /* --- Botões principais ("Ver vagas", "Ver vaga", "Saiba mais", "Explorar vagas abertas") no Tema Escuro --- */
     --btn-bg: rgba(159, 242, 75, 0.14);
     --btn-bg-hover: rgba(159, 242, 75, 0.24);
     --btn-text: #9FF24B;
@@ -106,9 +106,9 @@
     --shadow-card: 0 14px 34px -10px rgba(62, 120, 14, 0.06), 0 4px 14px -4px rgba(62, 120, 14, 0.04);
     --shadow-hover: 0 20px 42px -10px rgba(62, 120, 14, 0.10), 0 0 24px -4px rgba(159, 242, 75, 0.35);
 
-    /* Botão Ver Vagas Modo Claro */
+    /* Botão Ver Vagas e Saiba Mais Modo Claro */
 
-    /* --- Botões principais ("Ver vagas", "Ver vaga", "Explorar vagas abertas") --- */
+    /* --- Botões principais ("Ver vagas", "Ver vaga", "Saiba mais", "Explorar vagas abertas") --- */
     --btn-bg: #F4FAF2; /* Cor de fundo do botão em repouso */
     --btn-bg-hover: #E6F4E2; /* Cor de fundo do botão ao passar o mouse (hover) */
     --btn-text: #1C736D; /* Cor do texto dentro do botão */
@@ -331,7 +331,7 @@ body.develas-body {
     background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgb(138, 0, 196)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2.5' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
 }
 
-/* Botões Pílula — Verde (#9FF24B) no Escuro e Ciano (#3DF2F2) no Claro */
+/* Botões Pílula — Verde (#9FF24B) no Escuro e Esmeralda (#1C736D / #F4FAF2) no Claro */
 .btn-develas-pill {
     background: var(--btn-bg);
     color: var(--btn-text) !important;
@@ -349,25 +349,30 @@ body.develas-body {
     background: var(--btn-bg-hover);
     box-shadow: var(--btn-shadow-hover);
 }
+
 /* Tamanho menor exclusivo para o botão "Ver vagas" no banner da página inicial (claro e escuro) */
 .develas-hero .btn-develas-pill {
     padding: 7px 20px;
     font-size: 0.9rem;
 }
 
+/* Botão Secundário / "Saiba mais" — Mesmo design do "Ver vagas" respeitando Tema Claro e Escuro */
 .btn-develas-outline {
-    background: var(--chip-bg);
-    color: var(--accent-lime) !important;
-    border: 1.5px solid var(--badge-area-border);
+    background: var(--btn-bg);
+    color: var(--btn-text) !important;
+    border: 1.5px solid var(--btn-border);
     border-radius: 999px;
     font-weight: 700;
-    padding: 10px 22px;
-    transition: all 0.2s ease;
+    padding: 11px 28px;
+    backdrop-filter: blur(8px);
+    box-shadow: var(--btn-shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .btn-develas-outline:hover {
-    border-color: var(--accent-lime);
-    transform: translateY(-1px);
+    transform: translateY(-2px);
+    background: var(--btn-bg-hover);
+    box-shadow: var(--btn-shadow-hover);
 }
 
 /* Hero Section com Imagem Pura de Fundo por Tema (escuro.png / claro.png) */

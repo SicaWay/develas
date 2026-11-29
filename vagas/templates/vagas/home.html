@@ -5,7 +5,7 @@
 {% block conteudo %}
   <div class="py-4 py-md-5">
     <div class="container">
-      <!-- Hero Card com Imagem de Plano de Fundo por Tema (escuro.png / claro.png), contador sutil e botão Ver vagas -->
+      <!-- Hero Card com Imagem de Plano de Fundo por Tema (escuro.png / claro.png), contador e botão Ver vagas -->
       <section class="develas-hero p-4 p-md-5 mb-5">
         <div class="hero-z-content py-3">
           <div class="mb-3">
@@ -15,7 +15,7 @@
             Conectando mulheres a oportunidades reais na área de tecnologia.
           </p>
           <div class="d-flex flex-wrap align-items-center gap-3">
-            <!-- Pílula do contador agora primeiro (à esquerda) -->
+            <!-- Pílula do contador à esquerda -->
             <span class="badge-mod font-mono-tech py-2 px-3 d-inline-flex align-items-center gap-2"
                   style="background: var(--chip-bg); border: 1px solid var(--border-card); font-size: 0.85rem; color: var(--accent-lime);">
               <span class="d-inline-block rounded-circle"
@@ -23,15 +23,15 @@
               {{ total }} vaga{{ total|pluralize }} aberta{{ total|pluralize }} agora
             </span>
 
-            <!-- Botão Ver vagas logo depois (à direita) -->
+            <!-- Botão Ver vagas à direita -->
             <a class="btn btn-develas-pill" href="{% url 'mural' %}">Ver vagas</a>
           </div>
         </div>
       </section>
 
-      <!-- Seção Por que a DevElas? -->
-      <section class="pt-2">
-        <h2 class="h4 fw-bold text-develas-main mb-4">Por que a DevElas?</h2>
+      <!-- Seção Por que a DevElas? (título centralizado) -->
+      <section class="pt-2 mb-5">
+        <h2 class="h4 fw-bold text-develas-main text-center mb-4">Por que a DevElas?</h2>
         <div class="row g-4">
           <div class="col-md-4">
             <div class="card h-100 develas-card develas-card-hover p-2">
@@ -61,13 +61,70 @@
                 <span class="badge-area d-inline-block mb-3 font-mono-tech">COMUNIDADE</span>
                 <h3 class="h5 fw-bold text-develas-main">De devs para devs</h3>
                 <p class="card-text text-develas-sec mb-0">
-                  Uma plataforma pensada por mulheres que constroem tecnologia todos os dias para impulsionar novas carreiras.
+                  Uma plataforma pensada por mulheres que constroem tecnologia todos os dias para impulsionar outras carreiras feminina.
                 </p>
               </div>
             </div>
           </div>
         </div>
+
+        <!-- Botão SAIBA MAIS levando para a página Sobre -->
+        <div class="text-center mt-4 pt-2">
+          <a class="btn btn-develas-outline font-mono-tech" href="{% url 'sobre' %}">
+            SAIBA MAIS →
+          </a>
+        </div>
       </section>
+
+      <!-- Prévia do Mural: 3 Vagas Abertas Mais Recentes (título centralizado e sem pílula superior) -->
+      {% if vagas_recentes %}
+        <section class="pt-3">
+          <div class="text-center mb-4">
+            <h2 class="h4 fw-bold text-develas-main mb-1">Últimas vagas publicadas</h2>
+            <span class="small text-develas-sec font-mono-tech">
+              Mostrando 3 de {{ total }} abertas
+            </span>
+          </div>
+
+          <div class="row row-cols-1 row-cols-md-3 g-4 mb-4">
+            {% for vaga in vagas_recentes %}
+              <div class="col">
+                <div class="card h-100 develas-card develas-card-hover p-2 position-relative">
+                  <div class="card-body d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                      <span class="badge-mod">{{ vaga.modalidade }}</span>
+                      <span class="badge-compat">{{ vaga.compatibilidade }}% compatível</span>
+                    </div>
+
+                    <h3 class="h5 fw-bold text-develas-main mb-1">
+                      <a href="{% url 'detalhe' vaga.id %}" class="text-decoration-none text-develas-main stretched-link">
+                        {{ vaga.titulo }}
+                      </a>
+                    </h3>
+                    <p class="text-develas-sec small mb-3">{{ vaga.empresa }} · {{ vaga.cidade }}</p>
+
+                    <div class="mb-3 d-flex flex-wrap gap-2">
+                      <span class="badge-area">{{ vaga.area }}</span>
+                      <span class="badge-nivel">{{ vaga.nivel }}</span>
+                    </div>
+
+                    <p class="small text-develas-sec mt-auto mb-0">
+                      <strong class="font-mono-tech text-develas-main">Skills:</strong> {{ vaga.skills|join:" · " }}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+
+          <!-- Botão principal de chamada para ação (CTA) para o mural completo -->
+          <div class="text-center pt-2">
+            <a class="btn btn-develas-pill font-mono-tech" href="{% url 'mural' %}">
+              VER TODAS AS VAGAS →
+            </a>
+          </div>
+        </section>
+      {% endif %}
     </div>
   </div>
 

@@ -6,8 +6,6 @@ from vagas.dados import MINHAS_SKILLS, ler_vagas_csv
 from vagas.regras import compatibilidade, skills_que_faltam, vaga_aberta
 
 
-
-
 def vagas_com_regras():
     """Lê as vagas do CSV e acrescenta, em cada uma, o resultado das regras."""
     vagas = ler_vagas_csv()
@@ -18,22 +16,25 @@ def vagas_com_regras():
     return vagas
 
 
-
-
 def home(request):
-    abertas = []
-    for vaga in vagas_com_regras():
-        if vaga["aberta"]:
-            abertas.append(vaga)
-    return render(request, "vagas/home.html", {"total": len(abertas)})
+    todas = vagas_com_regras()
+    abertas = [v for v in todas if v["aberta"]]
+    # Pega as 3 vagas abertas mais recentes (do final do CSV para o início)
+    recentes = abertas[::-1][:3]
 
-
+    return render(
+        request,
+        "vagas/home.html",
+        {
+            "total": len(abertas),
+            "vagas_recentes": recentes,
+        },
+    )
 
 
 def mural(request):
     modalidade = request.GET.get("modalidade", "")
     vagas = vagas_com_regras()
-
 
     if modalidade:
         filtradas = []
@@ -41,7 +42,6 @@ def mural(request):
             if vaga["modalidade"] == modalidade:
                 filtradas.append(vaga)
         vagas = filtradas
-
 
     contexto = {
         "vagas": vagas,
@@ -51,15 +51,11 @@ def mural(request):
     return render(request, "vagas/mural.html", contexto)
 
 
-
-
 def detalhe(request, vaga_id):
     for vaga in vagas_com_regras():
         if vaga["id"] == vaga_id:
             return render(request, "vagas/detalhe.html", {"vaga": vaga})
     raise Http404("Vaga não encontrada")
-
-
 
 
 def sobre(request):
@@ -69,14 +65,11 @@ def sobre(request):
         if vaga["empresa"] not in empresas:
             empresas.append(vaga["empresa"])
 
-
     contexto = {
         "total": len(vagas),
         "empresas": len(empresas),
     }
     return render(request, "vagas/sobre.html", contexto)
-
-
 
 
 def contato(request):
