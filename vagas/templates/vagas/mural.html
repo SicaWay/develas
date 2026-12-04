@@ -3,75 +3,34 @@
 
 {% block conteudo %}
   <div class="container py-4 py-md-5">
-    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
-      <div>
-        <h1 class="fw-bold text-develas-main mb-1">Mural de vagas</h1>
-        {% if modalidade %}
-          <p class="text-develas-sec mb-0">
-            {{ total }} vaga{{ total|pluralize }} na modalidade {{ modalidade }}.
-          </p>
-        {% else %}
-          <p class="text-develas-sec mb-0">
-            {{ total }} vaga{{ total|pluralize }} esperando por você.
-          </p>
-        {% endif %}
-      </div>
-
-      <div class="d-flex flex-wrap align-items-center gap-2" role="group" aria-label="Filtrar por modalidade">
-        <span class="font-mono-tech small fw-bold text-develas-lime me-1">Filtrar:</span>
-        <a class="filter-pill-btn {% if not modalidade %}active{% endif %}"
-           href="{% url 'mural' %}">Todas</a>
-        <a class="filter-pill-btn {% if modalidade == 'Remoto' %}active{% endif %}"
-           href="{% url 'mural' %}?modalidade=Remoto">Remoto</a>
-        <a class="filter-pill-btn {% if modalidade == 'Híbrido' %}active{% endif %}"
-           href="{% url 'mural' %}?modalidade=Híbrido">Híbrido</a>
-        <a class="filter-pill-btn {% if modalidade == 'Presencial' %}active{% endif %}"
-           href="{% url 'mural' %}?modalidade=Presencial">Presencial</a>
-      </div>
+    <div class="mb-4">
+      <h1 class="fw-bold text-develas-main mb-1">Mural de vagas</h1>
+      {% if filtrando %}
+        <p class="text-develas-sec mb-0">
+          {{ total }} vaga{{ total|pluralize }} com esses filtros.
+        </p>
+      {% else %}
+        <p class="text-develas-sec mb-0">
+          {{ total }} vaga{{ total|pluralize }} esperando por você.
+        </p>
+      {% endif %}
     </div>
+
+    {% include "vagas/partials/filtros.html" %}
 
     {% if vagas %}
       <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
         {% for vaga in vagas %}
           <div class="col">
-            <div class="card h-100 develas-card develas-card-hover p-2 {% if not vaga.aberta %}develas-card-encerrada{% endif %}">
-              <div class="card-body">
-                <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
-                  <span class="badge-mod">{{ vaga.modalidade }}</span>
-                  {% if vaga.aberta %}
-                    <span class="badge-compat">{{ vaga.compatibilidade }}% compatível</span>
-                  {% else %}
-                    <span class="badge-encerrada">Encerrada</span>
-                  {% endif %}
-                </div>
-                <h2 class="h5 fw-bold text-develas-main">{{ vaga.titulo }}</h2>
-                <p class="text-develas-sec small mb-3">{{ vaga.empresa }} · {{ vaga.cidade }}</p>
-                <p class="mb-3 d-flex flex-wrap gap-2">
-                  <span class="badge-area">{{ vaga.area }}</span>
-                  <span class="badge-nivel">{{ vaga.nivel }}</span>
-                </p>
-                <p class="small text-develas-sec mb-2">
-                  <strong class="font-mono-tech text-develas-main">Skills:</strong> {{ vaga.lista_de_skills|join:" · " }}
-                </p>
-                {% if vaga.aberta %}
-                  <p class="small text-develas-sec mb-0">
-                    Inscrições até <strong class="font-mono-tech text-develas-lime">{{ vaga.prazo|date:"d/m/Y" }}</strong>
-                  </p>
-                {% else %}
-                  <p class="small text-develas-pink fw-semibold mb-0">Inscrições encerradas</p>
-                {% endif %}
-              </div>
-              <div class="card-footer bg-transparent border-0 pb-3">
-                <a class="btn btn-develas-pill w-100" href="{% url 'detalhe' vaga.id %}">
-                  Ver vaga
-                </a>
-              </div>
-            </div>
+            {% include "vagas/partials/card_vaga.html" %}
           </div>
         {% endfor %}
       </div>
     {% else %}
-      <div class="develas-card p-4 text-develas-sec">Nenhuma vaga por aqui ainda.</div>
+      <div class="develas-card p-4 text-develas-sec">
+        Nenhuma vaga com esses filtros por enquanto.
+        <a class="develas-footer-link ms-1" href="{% url 'mural' %}">Ver todas as vagas</a>
+      </div>
     {% endif %}
   </div>
 {% endblock %}

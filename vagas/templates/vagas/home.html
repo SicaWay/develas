@@ -76,43 +76,20 @@
         </div>
       </section>
 
-      <!-- Prévia do Mural: 3 Vagas Abertas Mais Recentes (título centralizado e sem pílula superior) -->
+      <!-- Prévia do Mural: 3 Vagas Abertas Mais Recentes -->
       {% if vagas_recentes %}
         <section class="pt-3">
           <div class="text-center mb-4">
             <h2 class="h4 fw-bold text-develas-main mb-1">Últimas vagas publicadas</h2>
             <span class="small text-develas-sec font-mono-tech">
-              Mostrando 3 de {{ total }} abertas
+              Mostrando {{ vagas_recentes|length }} de {{ total }} abertas
             </span>
           </div>
 
           <div class="row row-cols-1 row-cols-md-3 g-4 mb-4">
             {% for vaga in vagas_recentes %}
               <div class="col">
-                <div class="card h-100 develas-card develas-card-hover p-2 position-relative">
-                  <div class="card-body d-flex flex-column">
-                    <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
-                      <span class="badge-mod">{{ vaga.modalidade }}</span>
-                      <span class="badge-compat">{{ vaga.compatibilidade }}% compatível</span>
-                    </div>
-
-                    <h3 class="h5 fw-bold text-develas-main mb-1">
-                      <a href="{% url 'detalhe' vaga.id %}" class="text-decoration-none text-develas-main stretched-link">
-                        {{ vaga.titulo }}
-                      </a>
-                    </h3>
-                    <p class="text-develas-sec small mb-3">{{ vaga.empresa }} · {{ vaga.cidade }}</p>
-
-                    <div class="mb-3 d-flex flex-wrap gap-2">
-                      <span class="badge-area">{{ vaga.area }}</span>
-                      <span class="badge-nivel">{{ vaga.nivel }}</span>
-                    </div>
-
-                    <p class="small text-develas-sec mt-auto mb-0">
-                      <strong class="font-mono-tech text-develas-main">Skills:</strong> {{ vaga.lista_de_skills|join:" · " }}
-                    </p>
-                  </div>
-                </div>
+                {% include "vagas/partials/card_vaga.html" %}
               </div>
             {% endfor %}
           </div>

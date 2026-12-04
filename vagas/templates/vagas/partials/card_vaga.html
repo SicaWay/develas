@@ -1,0 +1,25 @@
+<div class="card h-100 develas-card develas-card-hover p-2">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+      <span class="badge-mod">{{ vaga.modalidade }}</span>
+      <span class="badge-compat">{{ vaga.compatibilidade }}% compatível</span>
+    </div>
+    <h2 class="h5 fw-bold text-develas-main">{{ vaga.titulo }}</h2>
+    <p class="text-develas-sec small mb-3">{{ vaga.empresa }} · {{ vaga.cidade }}</p>
+    <p class="mb-3 d-flex flex-wrap gap-2">
+      <span class="badge-area">{{ vaga.area }}</span>
+      <span class="badge-nivel">{{ vaga.nivel }}</span>
+    </p>
+    <p class="small text-develas-sec mb-2">
+      <strong class="font-mono-tech text-develas-main">Skills:</strong> {{ vaga.lista_de_skills|join:" · " }}
+    </p>
+    <p class="small text-develas-sec mb-0">
+      Inscrições até <strong class="font-mono-tech text-develas-lime">{{ vaga.prazo|date:"d/m/Y" }}</strong>
+    </p>
+  </div>
+  <div class="card-footer bg-transparent border-0 pb-3">
+    <a class="btn btn-develas-pill w-100" href="{% url 'detalhe' vaga.id %}">
+      Ver vaga
+    </a>
+  </div>
+</div>
