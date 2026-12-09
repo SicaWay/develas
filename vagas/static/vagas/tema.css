@@ -677,3 +677,40 @@ body.develas-body {
     opacity: 0.72;
     cursor: not-allowed;
 }
+
+/* ==========================================================================
+   COMPONENTES DA AULA 13 — PÁGINA E CARDS DE MENTORAS
+   ========================================================================== */
+.avatar-mentora {
+    width: 3.4rem;
+    height: 3.4rem;
+    border-radius: 50%;
+    background: var(--badge-area-bg);
+    color: var(--accent-pink);
+    border: 1.5px solid var(--badge-area-border);
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 1.05rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 0 18px -4px rgba(242, 119, 209, 0.35);
+}
+
+[data-theme="light"] .avatar-mentora {
+    box-shadow: 0 4px 12px -2px rgba(242, 5, 135, 0.18);
+}
+
+.status-mentora-ok {
+    color: var(--accent-lime);
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+.status-mentora-cheia {
+    color: var(--text-secondary);
+    opacity: 0.78;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
