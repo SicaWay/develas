@@ -1,0 +1,58 @@
+{% extends "vagas/base.html" %}
+{% block titulo %}Criar conta | DevElas{% endblock %}
+
+{% block conteudo %}
+  <section class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-md-7 col-lg-5">
+        <div class="develas-card p-4 p-md-5">
+          <h1 class="h3 fw-bold text-develas-lime mb-1">Criar conta</h1>
+          <p class="text-develas-sec mb-4">Para guardar o seu acesso à DevElas.</p>
+
+          <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+              <label for="id_username" class="form-label fw-semibold text-develas-main">Nome de usuária</label>
+              <input type="text" name="username" id="id_username" class="form-control develas-input"
+                     value="{{ form.username.value|default:'' }}" required autofocus>
+              <div class="form-text text-develas-sec opacity-75">
+                Sem espaços: letras, números e @ . + - _
+              </div>
+              {% for erro in form.username.errors %}
+                <div class="text-develas-pink small mt-1">{{ erro }}</div>
+              {% endfor %}
+            </div>
+
+            <div class="mb-3">
+              <label for="id_password1" class="form-label fw-semibold text-develas-main">Senha</label>
+              <input type="password" name="password1" id="id_password1"
+                     class="form-control develas-input" required>
+              <div class="form-text text-develas-sec opacity-75">
+                Pelo menos 8 caracteres, sem ser só números e sem lembrar o seu nome.
+              </div>
+              {% for erro in form.password1.errors %}
+                <div class="text-develas-pink small mt-1">{{ erro }}</div>
+              {% endfor %}
+            </div>
+
+            <div class="mb-3">
+              <label for="id_password2" class="form-label fw-semibold text-develas-main">Repita a senha</label>
+              <input type="password" name="password2" id="id_password2"
+                     class="form-control develas-input" required>
+              {% for erro in form.password2.errors %}
+                <div class="text-develas-pink small mt-1">{{ erro }}</div>
+              {% endfor %}
+            </div>
+
+            <button type="submit" class="btn btn-develas-pill w-100 mt-2">Criar conta</button>
+          </form>
+
+          <p class="small text-develas-sec mt-3 mb-0">
+            Já tem conta?
+            <a href="{% url 'entrar' %}" class="develas-footer-link">Entre aqui</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}

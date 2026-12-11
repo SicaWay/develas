@@ -52,6 +52,29 @@
           <a class="nav-link develas-nav-link {% if pagina == 'contato' %}active{% endif %}"
              href="{% url 'contato' %}">Fale Conosco</a>
         </li>
+
+        {% if user.is_authenticated %}
+          <li class="nav-item">
+            <a class="nav-link develas-nav-link {% if pagina == 'minha_area' %}active{% endif %}"
+               href="{% url 'minha_area' %}">Minha área</a>
+          </li>
+          {% if perms.vagas.change_vaga %}
+            <li class="nav-item">
+              <a class="nav-link develas-nav-link {% if pagina == 'equipe' %}active{% endif %}"
+                 href="{% url 'equipe' %}">Equipe</a>
+            </li>
+          {% endif %}
+          <li class="nav-item d-flex my-2 my-md-0 ms-md-2">
+            <form method="post" action="{% url 'sair' %}" class="m-0">
+              {% csrf_token %}
+              <button type="submit" class="filter-pill-btn">Sair</button>
+            </form>
+          </li>
+        {% else %}
+          <li class="nav-item d-flex my-2 my-md-0 ms-md-2">
+            <a class="btn-develas-pill text-decoration-none py-1 px-3 fs-6" href="{% url 'entrar' %}">Entrar</a>
+          </li>
+        {% endif %}
       </ul>
     </div>
   </div>

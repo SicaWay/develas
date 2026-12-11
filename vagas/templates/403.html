@@ -1,0 +1,21 @@
+{% extends "vagas/base.html" %}
+{% block titulo %}Acesso restrito | DevElas{% endblock %}
+
+{% block conteudo %}
+  <section class="container py-5 text-center">
+    <div class="row justify-content-center">
+      <div class="col-md-8 col-lg-6">
+        <div class="develas-card p-5">
+          <p class="display-1 mb-2">🔒</p>
+          <h1 class="h2 fw-bold text-develas-pink mb-3">Área exclusiva da equipe DevElas</h1>
+          <p class="lead text-develas-sec mb-4">
+            Você está logada, mas este painel é reservado para quem gerencia vagas e mentoras do coletivo.
+          </p>
+          <a class="btn btn-develas-pill" href="{% url 'minha_area' %}">
+            Voltar para a Minha área
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "vagas/base.html" %}
+{% block titulo %}Equipe | DevElas{% endblock %}
+
+{% block conteudo %}
+  <section class="container pt-5 pb-3">
+    <div class="develas-card p-4 p-md-5">
+      <h1 class="display-6 fw-bold text-develas-lime">Página da equipe</h1>
+      <p class="lead text-develas-sec mb-0">
+        Vagas abertas no mural: <span class="font-mono-tech fw-bold text-develas-main">{{ abertas }}</span>.
+      </p>
+    </div>
+  </section>
+
+  <section class="container py-4 pb-5">
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <div class="develas-card p-4 h-100">
+          <h2 class="h5 fw-bold text-develas-main mb-3">Fecham nos próximos 90 dias</h2>
+          <ul class="list-group list-group-flush">
+            {% for vaga in fechando %}
+              <li class="list-group-item develas-list-item d-flex justify-content-between gap-2">
+                <span>{{ vaga.titulo }} · <strong class="text-develas-main">{{ vaga.empresa }}</strong></span>
+                <span class="font-mono-tech small">{{ vaga.prazo|date:"d/m/Y" }}</span>
+              </li>
+            {% empty %}
+              <li class="list-group-item develas-list-item">
+                Nenhuma vaga fecha nos próximos 90 dias.
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="develas-card p-4 h-100">
+          <h2 class="h5 fw-bold text-develas-main mb-3">Mentoras fora do site</h2>
+          <ul class="list-group list-group-flush">
+            {% for mentora in sem_publicar %}
+              <li class="list-group-item develas-list-item">{{ mentora.nome }}</li>
+            {% empty %}
+              <li class="list-group-item develas-list-item">
+                Todas as mentoras estão publicadas.
+              </li>
+            {% endfor %}
+          </ul>
+          {% if perms.vagas.change_mentora %}
+            <a class="btn btn-develas-outline btn-sm mt-3"
+               href="{% url 'admin:vagas_mentora_changelist' %}">
+              Publicar no painel
+            </a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}
