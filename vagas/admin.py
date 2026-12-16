@@ -1,4 +1,5 @@
 from django.contrib import admin
+from django.utils.html import format_html
 
 from vagas.models import Area, Empresa, Mentora, Vaga
 
@@ -42,9 +43,23 @@ class VagaAdmin(admin.ModelAdmin):
 
 @admin.register(Mentora)
 class MentoraAdmin(admin.ModelAdmin):
-    list_display = ["nome", "area", "cargo", "selo", "disponivel", "publicada"]
+    list_display = [
+        "miniatura",
+        "nome",
+        "area",
+        "cargo",
+        "selo",
+        "disponivel",
+        "publicada",
+    ]
+    list_display_links = ["miniatura", "nome"]
     list_editable = ["disponivel"]
-    list_filter = ["publicada", "disponivel", "area"]
+    list_filter = [
+        "publicada",
+        "disponivel",
+        "area",
+        ("foto", admin.EmptyFieldListFilter),
+    ]
     search_fields = ["nome", "cargo", "empresa"]
     actions = ["publicar", "tirar_do_site"]
     fieldsets = [
@@ -52,7 +67,7 @@ class MentoraAdmin(admin.ModelAdmin):
             "fields": ["nome", "area", "cargo", "empresa", "anos_de_experiencia"],
         }),
         ("O que aparece no site", {
-            "fields": ["bio", "linkedin", "disponivel"],
+            "fields": ["foto", "bio", "linkedin", "disponivel"],
         }),
         ("Publicação", {
             "fields": ["publicada"],
@@ -62,6 +77,16 @@ class MentoraAdmin(admin.ModelAdmin):
     @admin.display(description="selo")
     def selo(self, mentora):
         return mentora.selo()
+
+    @admin.display(description="foto")
+    def miniatura(self, mentora):
+        if mentora.foto:
+            return format_html(
+                '<img src="{}" width="44" height="44" '
+                'style="border-radius: 50%; object-fit: cover">',
+                mentora.foto.url,
+            )
+        return "sem foto"
 
     @admin.action(description="Publicar no site", permissions=["change"])
     def publicar(self, request, queryset):

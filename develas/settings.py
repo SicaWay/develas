@@ -127,3 +127,8 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 LOGIN_URL = "entrar"
 LOGIN_REDIRECT_URL = "minha_area"
 LOGOUT_REDIRECT_URL = "home"
+
+# Fotos enviadas pelo site (aula 15)
+
+MEDIA_URL = "media/"
+MEDIA_ROOT = BASE_DIR / "media"

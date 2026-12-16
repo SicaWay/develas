@@ -1,5 +1,6 @@
 from datetime import date
 from django.db import models
+from vagas.regras import validar_tamanho_da_foto
 
 
 class Area(models.Model):
@@ -80,6 +81,11 @@ class Mentora(models.Model):
     linkedin = models.URLField("LinkedIn", blank=True)
     disponivel = models.BooleanField("disponível para mentorar", default=True)
     publicada = models.BooleanField("publicada no site", default=False)
+    foto = models.ImageField(
+        upload_to="mentoras/",
+        blank=True,
+        validators=[validar_tamanho_da_foto],
+    )
 
     class Meta:
         ordering = ["nome"]
